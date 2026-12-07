@@ -1,0 +1,102 @@
+\section{Introduction}\label{sec:introduction}
+
+\subsection{Background}\label{subsec:background}
+
+The sign of a Latin square is the product of the signs of its rows and columns read as permutations, and the Alon--Tarsi
+conjecture \cite{AT} states that for even $n$ the numbers $L_n^e$ and $L_n^o$ of Latin squares of order $n$ with sign $+1$ and $-1$ differ. With
+\[
+  D_n = [x_{11} x_{12} \cdots x_{nn}] \det(X)^n
+\]
+one has $L_n^e - L_n^o = (-1)^{\binom n2} D_n$ by Janssen's identity \cite[Theorem~3.2]{Janssen} (see \cite[(1.2)]{SW12}), and the conjecture is $D_n \ne 0$ for even $n$.
+The two numbers agree to leading order, $|L_n^e - L_n^o| \le (L_n^e + L_n^o)^{1/2 + o(1)}$ \cite{Alpoge}, and so do the finer parity classes
+\cite{CavenaghWanless}; the conjecture concerns a comparatively tiny difference, and the nonvanishing criteria discussed below, including the present one, are arithmetic.
+It is known for $n = p \pm 1$ with $p$ an odd prime \cite[Theorem~3.2]{Glynn}, \cite[Theorem~9]{Drisko97}, for $n = p + 3$ and $n = p + 5$ for large ranges of
+primes \cite{AT26}, and for ten orders $n = p + 7$ \cite{PartII}.
+
+\subsection{Results}\label{subsec:results}
+
+Here $v_p(x)$ is the exponent of the largest power of a prime $p$ dividing an integer $x$, with $v_p(0) = \infty$.
+For a prime $p$ let $W_p = (\binom{2p}{p} - 2)/p^3$; by Wolstenholme's theorem $W_p$ is an integer for $p \ge 5$, and by Glaisher's
+congruence $\binom{2p-1}{p-1} \equiv 1 - \frac23 p^3 B_{p-3} \pmod{p^4}$ (see \cite[(1.2)]{BHMT}),
+\begin{equation}\label{eq:glaisher}
+  W_p \equiv -\frac43 B_{p-3} \pmod p .
+\end{equation}
+A Wolstenholme prime is a prime $p$ with $p \mid W_p$; the known ones are $16843$ and $2124679$, and Booker, Hathi, Mossinghoff and
+Trudgian \cite{BHMT} showed that there are no others below $10^{11}$.
+
+\begin{theorem}\label{thm:main}
+For every prime $p \ge 5$,
+\[
+  D_{2p} \equiv 5\, p^6\, W_p \pmod{p^7}.
+\]
+In particular $p^6 \mid D_{2p}$. If $p \ge 7$ and $p \nmid W_p$, then $v_p(D_{2p}) = 6$, and the Alon--Tarsi conjecture holds at order $2p$.
+\end{theorem}
+
+\begin{corollary}\label{cor:orders}
+The Alon--Tarsi conjecture holds at every order $n = 2p$ with $p$ prime and $7 \le p < 10^{11}$, $p \notin \{16843, 2124679\}$; in particular at
+$122 = 2 \cdot 61$, $302 = 2 \cdot 151$ and $326 = 2 \cdot 163$, where $5 W_p \bmod p$ is $11$, $109$ and $136$. Together with \cite{AT26} and \cite{PartII}, the conjecture
+holds for all even $n \le 122$, and the even orders up to $400$ that remain open are $124$, $208$, $220$, $304$ and $328$.
+\end{corollary}
+
+By a recent preprint of Bachmann \cite[Main Theorem]{Bachmann}, infinitely many primes are not Wolstenholme primes; with
+Theorem~\ref{thm:main} the Alon--Tarsi conjecture therefore holds at infinitely many orders $2p$.
+By Huang and Rota \cite[Section~3]{HuangRota}, the Alon--Tarsi conjecture at an even order $n$ implies Rota's basis conjecture for
+$n$-dimensional vector spaces over fields of characteristic zero, so Corollary~\ref{cor:orders} gives these cases of Rota's conjecture as well.
+
+The proofs of Theorem~\ref{thm:main}, of the orders $122$, $302$ and $326$ and of Corollary~\ref{cor:dual} below are formalised in Lean and checked by
+the Lean kernel (Section~\ref{sec:lean}).
+
+The orders $n = 2p$ have a history of their own: the title of a paper of Drisko \cite{Drisko98} claims the conjecture for all orders $2^r p$,
+but, as Stones and Wanless explain \cite[p.~7]{SW12}, the passage from the prime $p$ to the even orders relies on a result of Zappa
+\cite[Proposition~3]{Zappa} that Glynn found to be unreliable \cite{Glynn}, while Drisko's proof of the extended conjecture at odd prime orders
+\cite[Theorem~4]{Drisko98} remains valid. The proof of Theorem~\ref{thm:main} uses no doubling step; it works directly at order $2p$, and for $r = 1$
+and $p \ge 7$ it recovers the claim of \cite{Drisko98} whenever $p$ is not a Wolstenholme prime.
+
+Table~\ref{tab:residues} compares the $p$-adic residues used for even orders; its first two rows are the theorems of Glynn
+\cite[Theorem~3.2]{Glynn} and Drisko \cite[Theorem~9]{Drisko97}, rewritten with Janssen's identity. Drisko's proof counts Latin squares in orbits of a group of isotopisms, and Stones and Wanless showed that
+congruences modulo $t^3$ do not reach other orders: for $t \le n$ the difference $L^e_{n+1} - L^o_{n+1}$ is divisible by $t^3$ unless $t = n$ is an
+odd prime \cite[Corollary~3.7 and Section~5]{SW12}. In particular $p^3 \mid D_{p+m}$ for odd $3 \le m < p$, and the criteria for the orders $p + 3$,
+$p + 5$ and $p + 7$ use the residue $D_{p+m}/p^3 \bmod p$, a weighted sum of factorials \cite{AT26, PartI}. For $n = 2p$ the power of $p$ is
+larger, and Theorem~\ref{thm:main} evaluates the residue $D_{2p}/p^6 \bmod p$. The proof also counts orbits of $p$-groups (Lemma~\ref{lem:orbit-sums}), but
+the groups act on cycle decompositions of directed graphs and on tuples of $(0,1)$-matrices, not on Latin squares.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lccl}
+\toprule
+order $n$ & divisor & residue modulo $p$ & source\\
+\midrule
+$p - 1$ & $1$ & $D_n \equiv 1$ & \cite{Glynn}\\
+$p + 1$ & $p^2$ & $D_n/p^2 \equiv 1$ & \cite{Drisko97}\\
+$p + m$, $m$ odd, $3 \le m < p$ & $p^3$ & $D_n/p^3$, sum of factorials & \cite{AT26, PartI}\\
+$2p$, $p \ge 5$ & $p^6$ & $D_n/p^6 \equiv 5 W_p$ & Theorem~\ref{thm:main}\\
+\bottomrule
+\end{tabular}
+\caption{$p$-adic divisibility and nonvanishing criteria for the known families of even orders. Here $p$ is an odd prime, the divisor is a
+power of $p$ that divides $D_n$, and a nonzero residue of $D_n$ divided by it proves $D_n \ne 0$.}
+\label{tab:residues}
+\end{table}
+
+\subsection{Idea and roadmap}\label{subsec:roadmap}
+
+The proof has three steps. Splitting a Latin square of order $2p$ into four $p \times p$ quadrants gives an exact trace formula
+\[
+  D_{2p} = -(p!)^4 \operatorname{Tr}_E\bigl((TN)^2\bigr)
+\]
+on $E = \Lambda^p(\Lambda^p \Z^{2p})$, where $N$ is an integral boundary operator and $T$ its Hodge conjugate, and $\dim E \equiv p^2 W_p \pmod{p^3}$
+(Section~\ref{sec:digit}). Next, counting circuit partitions of directed cycles of blocks under rotations of the blocks determines the traces of
+all powers of $N$ modulo $p^3$ (Section~\ref{sec:pure-traces}). Finally, a polynomial congruence on circulant matrices implies
+\[
+  \operatorname{Tr}_E\bigl((N - T)\, w(N, T)\bigr) \equiv 0 \pmod{p^3}
+\]
+for every word $w$ (Section~\ref{sec:word-equality}). Thus the mixed trace $\operatorname{Tr}_E(TNTN)$ can be replaced by $\operatorname{Tr}_E(N^4)$, which gives
+Theorem~\ref{thm:main} (Section~\ref{sec:proof-main}). Figure~\ref{fig:proofmap} shows how the parts depend on each other, and
+Section~\ref{sec:rem} interprets the trace identities and discusses the Wolstenholme primes.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/proofmap}}
+\caption{The structure of the proof of Theorem~\ref{thm:main}.}
+\label{fig:proofmap}
+\end{figure}

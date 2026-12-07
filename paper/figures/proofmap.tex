@@ -1,0 +1,24 @@
+% Figure: structure of the proof of Theorem 1.1.
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw=black!60, rounded corners=2pt, align=center, text width=3.1cm, minimum height=1.0cm, inner sep=3pt, fill=blue!6},
+  main/.style={box, fill=orange!15},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, black!65}]
+  \node[main] (thm) at (5.8,0) {Theorem~\ref{thm:main}\\ $D_{2p}/p^6 \equiv 5 W_p$};
+  \node[box] (trace) at (0,-1.9) {trace formula \eqref{eq:digit-trace}\\ Prop.~\ref{prop:four-quadrant}, Lemma~\ref{lem:compression}};
+  \node[box] (fock) at (0,-3.6) {exterior algebra\\ model, Lemma~\ref{lem:fock}};
+  \node[box] (dim) at (3.8,-1.9) {$\dim E \equiv p^2 W_p$\\ Lemma~\ref{lem:dimension}};
+  \node[box] (pure) at (7.6,-1.9) {pure traces\\ Theorem~\ref{thm:pure}};
+  \node[box] (word) at (11.8,-1.9) {mixed words\\ Theorem~\ref{thm:word-equality}};
+  \node[box] (rec) at (7.6,-3.6) {recursion in $m$\\ Prop.~\ref{prop:pure-recursion}};
+  \node[box] (single) at (7.6,-5.2) {single trace\\ Prop.~\ref{prop:single-trace}, Lemma~\ref{lem:table-sum}};
+  \node[box] (source) at (11.8,-3.6) {source content\\ Prop.~\ref{prop:source-content}};
+  \node[box] (orbit) at (11.8,-5.2) {word sources, orbits\\ Lemma~\ref{lem:word-source-content}, Prop.~\ref{prop:orbit-count}};
+  \foreach \b in {trace, dim, pure, word} \draw[arr] (\b.north) -- (thm.south);
+  \draw[arr] (rec.north) -- (pure.south);
+  \draw[arr] (single.east) -- (9.75,-5.2) |- (pure.east);
+  \draw[arr] (source.north) -- (word.south);
+  \draw[arr] (orbit.east) -- (13.95,-5.2) |- (word.east);
+  \draw[arr] (fock.east) -- (5.6,-3.6) |- (rec.west);
+  \draw[arr] (fock.south) -- (0,-6.3) -| (orbit.south);
+\end{tikzpicture}

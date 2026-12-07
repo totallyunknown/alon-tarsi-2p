@@ -1,0 +1,168 @@
+\section{A trace formula for \texorpdfstring{$D_{2p}$}{D\_2p}}\label{sec:digit}
+
+\subsection{The boundary operator}\label{subsec:boundary-operator}
+
+Let $r \ge 1$, $n = 2r$ and $V = \Z^n$ with basis $e_1, \dots, e_n$. Let $\mathcal S$ be the set of $r$-subsets of $[n] = \{1, \dots, n\}$; for
+$S \in \mathcal S$ write $e_S = e_{s_1} \wedge \dots \wedge e_{s_r}$ with $s_1 < \dots < s_r$. For a word $w$ of distinct letters let $\operatorname{sort}(w) \in \{\pm 1\}$ be
+the sign of the permutation that sorts it, and for $S \in \mathcal S$ let $\varepsilon(S) = \operatorname{sort}(s_1, \dots, s_r, t_1, \dots, t_r)$, where
+$S^c = \{t_1 < \dots < t_r\}$. Then $\varepsilon(S)\, \varepsilon(S^c) = (-1)^{r^2} = (-1)^r$.
+
+The space $W = (\Lambda^r V)^{\otimes r}$ has the basis $e_I = e_{I_1} \otimes \dots \otimes e_{I_r}$, $I = (I_1, \dots, I_r) \in \mathcal S^r$. Put $I^c = (I_1^c, \dots, I_r^c)$,
+$\varepsilon(I) = \prod_i \varepsilon(I_i)$ and
+\[
+  H e_I = \varepsilon(I)\, e_{I^c}.
+\]
+Then $\varepsilon(I^c) = (-1)^r \varepsilon(I)$, so $H^2 = (-1)^r$ and $H^{\mathsf T} = (-1)^r H$. For $I, J \in \mathcal S^r$ let $\mathcal A(I, J)$ be the set of $r \times r$
+arrays with entries in $[n]$ whose $i$-th row consists of the elements of $I_i$ and whose $j$-th column consists of the elements of
+$J_j$, and put
+\[
+  Q_{J, I} = \sum_{a \in \mathcal A(I, J)} \prod_{i=1}^r \operatorname{sort}(a_{i1}, \dots, a_{ir}) \prod_{j=1}^r \operatorname{sort}(a_{1j}, \dots, a_{rj}).
+\]
+Transposing the arrays shows $Q_{J,I} = Q_{I,J}$. I call $Q$ the \emph{boundary operator}: it passes from the row sets of an $r \times r$
+quadrant of a Latin square to its column sets, and $H$ passes from a quadrant to its neighbour, where every row or column carries the
+complementary set. Finally $Q^H = H Q H^{-1}$, the Hodge conjugate of $Q$; it is again an integral symmetric matrix.
+
+Figure~\ref{fig:quadrants} shows how the four quadrants of a Latin square are linked by $Q$ and $H$.
+
+\begin{figure}[ht]
+\centering
+\input{figures/quadrants}
+\caption{Left: a Latin square of order $2r$ split into four $r \times r$ quadrants. Each quadrant has a family of row sets and a family of
+column sets ($S$, $I$ for the upper left one); $Q$ passes from the column sets of a quadrant to its row sets, and $H$ passes to the
+complementary sets in the neighbouring quadrant. Going once around gives $(QH)^4$. Right: a Latin square of order $4$; its upper left
+quadrant has the row sets $S = (\{1,2\}, \{1,2\})$ and the column sets $I = (\{1,2\}, \{1,2\})$.}
+\label{fig:quadrants}
+\end{figure}
+\FloatBarrier
+
+\begin{proposition}\label{prop:four-quadrant}
+For $n = 2r$,
+\[
+  (-1)^r D_n = \operatorname{Tr}_W\bigl((HQ)^4\bigr) = \operatorname{Tr}_W\bigl((Q^H Q)^2\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+For $I, J \in \mathcal S^r$ let $A(I, J)$ be the sum, over the $r \times n$ arrays whose rows are permutations of $[n]$, whose first $r$
+columns have the entry sets $I_1, \dots, I_r$ and whose last $r$ columns have the entry sets $J_1, \dots, J_r$, of the product of the signs
+of the rows (as permutations) and of the signs $\operatorname{sort}$ of the columns, and put $B_{J,I} = A(I, J)$.
+
+Split such an array into its left and right $r \times r$ halves. If the $i$-th row has the set $S_i$ on the left, it has $S_i^c$ on the
+right, and its sign is $\operatorname{sort}(\text{left part})\, \operatorname{sort}(\text{right part})\, \varepsilon(S_i)$. Summing over $S = (S_1, \dots, S_r)$ gives
+$A(I, J) = \sum_S Q_{J, S^c}\, \varepsilon(S)\, Q_{S, I}$, that is,
+\[
+  B = Q H Q .
+\]
+In the same way a Latin square of order $n$ is a pair of an upper and a lower $r \times n$ array of the kind above, with column sets
+$K = (I, J)$ above and $K^c$ below, and the sign of the $k$-th column is the product of the two $\operatorname{sort}$ signs and $\varepsilon(K_k)$.
+Hence the sum of the products of the row and column signs over all Latin squares is $\sum_{I, J} \varepsilon(I)\, \varepsilon(J)\, A(I, J)\, A(I^c, J^c)$.
+For a Latin square of even order the product of its row, column and symbol signs is $(-1)^{n(n-1)/2} = (-1)^r$
+\cite[Theorem~3.2]{Janssen}, and $D_n$ is the sum of the symbol signs. Since $\varepsilon(I^c) \varepsilon(J^c) = \varepsilon(I) \varepsilon(J)$,
+\[
+  (-1)^r D_n = \sum_{I, J} B_{J, I}\, \bigl(H B H^{\mathsf T}\bigr)_{J, I} = \operatorname{Tr}\bigl(B^{\mathsf T} H B H^{\mathsf T}\bigr).
+\]
+With $B^{\mathsf T} = Q H^{\mathsf T} Q = (-1)^r Q H Q$ and $H^{\mathsf T} = (-1)^r H$ this is $\operatorname{Tr}((QH)^4) = \operatorname{Tr}((HQ)^4)$. Finally
+$Q^H Q = H Q H^{-1} Q = (-1)^r (HQ)^2$.
+\end{proof}
+
+A related trace formula for even $n$, summed over Schur modules, is \cite[Theorem~3.8]{AT1116}; the congruences below need the
+single integral trace of Proposition~\ref{prop:four-quadrant}.
+
+As a check, I computed $\operatorname{Tr}_W((Q^H Q)^2)$ by computer for $n = 2, 4, 6$. The values are $2$, $576$ and $199065600$, in accordance with
+$(-1)^r D_n$: exchanging rows and symbols shows that $D_n$ is also the sum of the row signs, so $D_n = n!\,(n-1)!\,(R_n^{re} - R_n^{ro})$, and
+\cite[Table~3]{SW12} gives $R_n^{re} - R_n^{ro} = -1, 4, -2304$ for these $n$.
+
+\subsection{Compression for odd \texorpdfstring{$r$}{r}}\label{subsec:compression}
+
+Let $P_\sigma$ permute the tensor factors of $W$. Exchanging two rows of an array in $\mathcal A(I, J)$ negates all $r$ column signs, and
+exchanging two columns negates all row signs; hence $Q P_\sigma = \operatorname{sgn}(\sigma)^r Q = P_\sigma Q$, and $H$ commutes with $P_\sigma$.
+
+\begin{lemma}\label{lem:compression}
+Let $r$ be odd and $E = \Lambda^r(\Lambda^r V)$, with the basis $e_{S_1} \wedge \dots \wedge e_{S_r}$ indexed by $r$-element sets $\{S_1, \dots, S_r\}$ of
+$r$-subsets. Let $\pi\colon W \to E$, $e_I \mapsto e_{I_1} \wedge \dots \wedge e_{I_r}$. Then $Q$ and $H$ induce operators $\overline Q$, $\overline H$ on $E$ with $\pi Q = \overline Q \pi$ and
+$\pi H = \overline H \pi$; every word of positive length in $Q$ and $Q^H$ has the same trace on $W$ as the corresponding word in $\overline Q$ and
+$\overline Q^H = \overline H\, \overline Q\, \overline H^{-1}$ on $E$; and every entry of $\overline Q$ is divisible by $r!$.
+\end{lemma}
+
+\begin{proof}
+Over $\mathbb Q$, $\ker \pi$ is spanned by the vectors $(P_\sigma - \operatorname{sgn}\sigma)\, e_I$, and $W = W^- \oplus \ker \pi$ with
+$W^- = \{w : P_\sigma w = \operatorname{sgn}(\sigma) w \text{ for all } \sigma\}$, on which $\pi$ is injective. For odd $r$ the relations above read
+$Q P_\sigma = P_\sigma Q = \operatorname{sgn}(\sigma)\, Q$, so $Q$ annihilates $\ker \pi$ and maps $W$ into $W^-$; since $H$ commutes with every $P_\sigma$, the same
+holds for $Q^H$, and $H$ preserves $\ker \pi$. Hence every word of positive length in $Q$ and $Q^H$ annihilates $\ker \pi$, maps into $W^-$,
+and has the trace of the induced map on $W/\ker \pi \cong E$. For the integrality, $\overline Q\, \pi(e_I) = \sum_J Q_{J, I}\, \pi(e_J)$; the $r!$
+orderings of a family $J$ with distinct members give the same contribution, because $Q_{P_\sigma J, I} = \operatorname{sgn}(\sigma) Q_{J,I}$ and
+$\pi(e_{P_\sigma J}) = \operatorname{sgn}(\sigma)\, \pi(e_J)$, and families with a repeated member have $\pi(e_J) = 0$. Hence every entry of $\overline Q$ is $r!$ times an
+entry of $Q$, up to sign.
+\end{proof}
+
+From now on $r = p$ is an odd prime, $E = \Lambda^p(\Lambda^p \Z^{2p})$, $\gamma = (-1)^{\binom p2}$, and
+\[
+  N = \frac{\gamma}{p!}\, \overline Q, \qquad T = \overline H N \overline H^{-1}, \qquad M = T N .
+\]
+By Lemma~\ref{lem:compression}, $N$ and $T$ are integral. The sign $\gamma$ makes $N$ the operator $\Theta/p!$ of Section~\ref{subsec:fock}; it does not
+matter for products of even length. Then $(\overline Q^H\, \overline Q)^2 = (p!)^4 M^2$, and Proposition~\ref{prop:four-quadrant} becomes
+\begin{equation}\label{eq:digit-trace}
+  D_{2p} = -(p!)^4 \operatorname{Tr}_E(M^2).
+\end{equation}
+
+\subsection{The dimension of \texorpdfstring{$E$}{E}}\label{subsec:dimension}
+
+\begin{lemma}\label{lem:dimension}
+For $p \ge 5$, $\dim E = \binom{\binom{2p}p}{p} \equiv p^2 W_p \pmod{p^3}$.
+\end{lemma}
+
+\begin{proof}
+Put $c = \binom{2p}{p} = 2 + p^3 W_p$. In $\dim E = \binom cp = \prod_{i=0}^{p-1} (c - i)/p!$ only the factor $c - 2 = p^3 W_p$ is divisible by $p$,
+so $\dim E = p^2 W_p \prod_{i \ne 2} (c - i)/(p-1)!$. Modulo $p$ the last quotient is $2 \cdot 1 \cdot \prod_{i=3}^{p-1} (2 - i)/(p-1)! = 2\,(p-3)!/(p-1)! = 1$,
+since $(p-1)(p-2) \equiv 2$.
+\end{proof}
+
+\needspace{8\baselineskip}
+\subsection{An exterior algebra model}\label{subsec:fock}
+
+The traces of words in $N$ and $T$ are coefficients of determinants. To see this, realise both operators in an exterior algebra.
+Let $\mathcal F = \Lambda^{p^2}(\Z^p \otimes \Z^{2p})$ and, for a $p \times p$ matrix $K$, $\rho(K) = \Lambda^{p^2}(K \otimes I_{2p})$; its entries are integral
+polynomials of degree $p^2$ in the entries of $K$. Let $\star$ be the integral orthogonal Hodge star of $\mathcal F$ and $\sigma(A) = \star A \star^{-1}$.
+For invertible $K$,
+\begin{equation}\label{eq:particle-hole}
+  \sigma(\rho(K)) = \det(K)^{2p}\, \rho(K^{-\mathsf T}),
+\end{equation}
+since for $g \in \mathrm{GL}(U)$, $\dim U = 2k$, and $\omega, \eta \in \Lambda^k U$ one has $\Lambda^k(g)\omega \wedge \Lambda^k(g)\eta = \det(g)\, \omega \wedge \eta$, that is
+$\Lambda^k(g)^{\mathsf T} \star \Lambda^k(g) = \det(g) \star$ (the generalised Laplace expansion); here $g = K \otimes I_{2p}$ and $\det g = \det(K)^{2p}$. In particular $\sigma(\rho(P)) = \rho(P)$ for every
+permutation matrix $P$. Let $\mathbf J$ be the $p \times p$ exponent matrix with all entries $1$,
+\[
+  \Theta = [Z^{\mathbf J}]\, \rho(Z).
+\]
+Left or right multiplication of $Z$ by a permutation matrix permutes the variables and fixes the monomial $Z^{\mathbf J}$, so
+\begin{equation}\label{eq:permutation-invariance}
+  \rho(P)\, \Theta = \Theta\, \rho(P) = \Theta, \qquad \rho(P)\, \sigma(\Theta) = \sigma(\Theta)\, \rho(P) = \sigma(\Theta)
+\end{equation}
+for every permutation matrix $P$, and $\Theta$ is symmetric since $\rho(Z)^{\mathsf T} = \rho(Z^{\mathsf T})$. The next lemma identifies $\Theta$ and its Hodge
+conjugate with $Q$ and $Q^H$; afterwards all traces can be computed in $\mathcal F$, where determinants are available.
+
+\begin{lemma}\label{lem:fock}
+Let $f_{ia}$ ($i \in [p]$, $a \in [2p]$) be the standard basis of $\Z^p \otimes \Z^{2p}$, ordered by $i$ and then by $a$, and for $I \in \mathcal S^p$ let
+$f_I = \bigwedge_{i=1}^p (f_{i, s_1} \wedge \dots \wedge f_{i, s_p})$ with $I_i = \{s_1 < \dots < s_p\}$. The map $e_I \mapsto f_I$ identifies $W$ with the span $\mathcal W$
+of the $f_I$, $\Theta$ and $\sigma(\Theta)$ vanish on the orthogonal complement of $\mathcal W$ and map into $\mathcal W$, and on $\mathcal W$
+\[
+  \Theta = \gamma\, Q, \qquad \sigma(\Theta) = \gamma\, Q^H = \gamma\, H Q H^{-1}, \qquad \gamma = (-1)^{\binom p2}.
+\]
+Consequently, for every word $w$ of positive length $m$, $\operatorname{Tr}_{\mathcal F}\, w(\Theta, \sigma(\Theta)) = (p!)^m\, \operatorname{Tr}_E\, w(N, T)$.
+\end{lemma}
+
+\begin{proof}
+$\rho(Z) f_{ia} = \sum_j Z_{ji} f_{ja}$. In $\rho(Z) f_A$ for a basis vector $f_A$ of degree $p^2$, the coefficient of $Z^{\mathbf J}$ uses every column of $Z$
+exactly $p$ times, so $A$ contains $p$ vectors $f_{i\cdot}$ for every $i$, that is $f_A = \pm f_I$; and it uses every row exactly $p$ times, so the
+result lies in $\mathcal W$. For $f_I$ the coefficient of $Z^{\mathbf J}$ distributes, for every $i$, the colours of $I_i$ bijectively to the rows $j$:
+this is a $p \times p$ array with the colour set $I_i$ in column $i$, and its row sets $J_1, \dots, J_p$ give the target $f_J$. The sign is that of
+the reordering of the $p^2$ cells from "by column, then by colour" to "by row, then by colour"; going through "by column, then by row"
+and "by row, then by column", it is $\prod_i \operatorname{sort}(\text{column } i) \cdot (-1)^{\binom p2^2} \cdot \prod_j \operatorname{sort}(\text{row } j)$, since the
+transposition of a $p \times p$ grid has $\binom p2^2$ inversions. Up to the transposition of the arrays, which does not change $Q$, this is
+$\Theta f_I = \gamma \sum_J Q_{J,I} f_J$.
+
+For the Hodge star, $\star f_A = \operatorname{sgn}(A, A^c)\, f_{A^c}$ in the orthonormal basis. For $A$ with row sets $I$, the word $(A, A^c)$ consists of the
+blocks $I_1, \dots, I_p, I_1^c, \dots, I_p^c$ of size $p$ each; bringing $I_i^c$ next to $I_i$ for $i = 1, \dots, p$ moves a block of size $p$ past
+$(p - i)$ blocks of size $p$, which has the sign $(-1)^{p^2 (p - i)}$, in total $(-1)^{p^2 \binom p2} = \gamma$, and then sorting within row $i$ gives
+$\varepsilon(I_i)$. Hence $\star f_I = \gamma\, \varepsilon(I) f_{I^c}$, that is $\star|_{\mathcal W} = \gamma H$, and $\sigma(\Theta)|_{\mathcal W} = H (\gamma Q) H^{-1} = \gamma Q^H$. The trace
+formula follows with Lemma~\ref{lem:compression}, since $\gamma\, \overline Q = p!\, N$ and $\gamma\, \overline Q^H = p!\, T$ on $E$ by the definition of $N$ and $T$.
+\end{proof}

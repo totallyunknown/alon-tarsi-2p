@@ -1,0 +1,7 @@
+# build artefacts
+.lake/
+build/
+arxiv.tar.gz
+.DS_Store
+# internal notes, not published
+tmp/

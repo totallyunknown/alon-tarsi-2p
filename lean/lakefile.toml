@@ -1,0 +1,27 @@
+name = "alon-tarsi-2p"
+version = "0.1.0"
+defaultTargets = ["Common", "AlonTarsiOrders", "AlonTarsiTwoP"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.34.0"
+
+# Latin squares, weighted permanents, the permanent and determinant formulas. Copied unchanged from the library
+# Common of github.com/totallyunknown/latin-squares-lean (tag alon-tarsi-26-v1), via alon-tarsi-11-16/lean.
+[[lean_lib]]
+name = "Common"
+roots = ["Common.LatinSquare", "Common.WeightedPermanent", "Common.PermanentFormula", "Common.DeterminantFormula"]
+
+# Unipotent squares, Janssen's sign identity, circuit partition polynomials, the BEST and matrix-tree theorems and
+# the Lucas congruence. Copied from the library AlonTarsiOrders of the paper "The Alon-Tarsi conjecture at orders 26,
+# 94 and 118" (see README.md); Janssen.lean without its corollaries for the orders 26, 94 and 118.
+[[lean_lib]]
+name = "AlonTarsiOrders"
+roots = ["AlonTarsiOrders.Unipotent", "AlonTarsiOrders.Janssen", "AlonTarsiOrders.CircuitPolynomial",
+  "AlonTarsiOrders.ForestExpansion", "AlonTarsiOrders.MatrixTree", "AlonTarsiOrders.BEST", "AlonTarsiOrders.Lucas",
+  "AlonTarsiOrders.CircuitDet"]
+
+# The formalisation of the paper "The Alon-Tarsi conjecture at orders 2p".
+[[lean_lib]]
+name = "AlonTarsiTwoP"

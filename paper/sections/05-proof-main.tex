@@ -1,0 +1,17 @@
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof-main}
+
+Let $p \ge 5$. By Theorem~\ref{thm:word-equality} and Theorem~\ref{thm:pure} with $m = 4$,
+\[
+  \operatorname{Tr}_E(M^2) = \operatorname{Tr}_E(TNTN) \equiv \operatorname{Tr}_E(N^4) \equiv -5 \dim E \pmod{p^3},
+\]
+and $\dim E \equiv p^2 W_p \pmod{p^3}$ by Lemma~\ref{lem:dimension}; in particular $p^2 \mid \operatorname{Tr}_E(M^2)$. Since $(p!)^4 = p^4 ((p-1)!)^4 \equiv p^4 \pmod{p^5}$ by
+Wilson's theorem, \eqref{eq:digit-trace} gives
+\[
+  D_{2p} = -(p!)^4 \operatorname{Tr}_E(M^2) \equiv 5\, p^6\, W_p \pmod{p^7},
+\]
+which is the first statement of Theorem~\ref{thm:main}. For $p \ge 7$ the factor $5$ is a unit modulo $p$, so if $p \nmid W_p$, that is, if $p$ is not
+a Wolstenholme prime, then $v_p(D_{2p}) = 6$; in particular $D_{2p} \ne 0$.
+\qed
+
+For $p = 5$ the congruence gives $5^7 \mid D_{10}$ and does not establish nonvanishing; the conjecture at order $10$ is known by Glynn's
+theorem \cite[Theorem~3.2]{Glynn}.

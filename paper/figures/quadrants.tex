@@ -1,0 +1,36 @@
+% Figure: the four-quadrant formula (Proposition 2.1). Left: the cycle Q, H, Q, H, Q, H, Q, H around a Latin square of
+% order 2r split into r x r quadrants; right: a Latin square of order 4 with its quadrants.
+\begin{tikzpicture}[
+  font=\footnotesize,
+  qarr/.style={-{Stealth[length=2mm]}, thick, blue!60!black},
+  harr/.style={-{Stealth[length=2mm]}, thick, red!60!black, dashed},
+  lab/.style={inner sep=1.5pt}]
+  % left panel
+  \fill[blue!6] (0,2) rectangle (2,4); \fill[orange!12] (2,2) rectangle (4,4);
+  \fill[green!8] (0,0) rectangle (2,2); \fill[red!7] (2,0) rectangle (4,2);
+  \draw[thick] (0,0) rectangle (4,4); \draw[thick] (2,0) -- (2,4); \draw[thick] (0,2) -- (4,2);
+  \node[lab] (I)  at (1,4.45) {$I$};    \node[lab] (J)  at (3,4.45) {$J$};
+  \node[lab] (Ic) at (1,-0.45) {$I^c$}; \node[lab] (Jc) at (3,-0.45) {$J^c$};
+  \node[lab] (S)  at (-0.5,3) {$S$};    \node[lab] (Sc) at (4.55,3) {$S^c$};
+  \node[lab] (Rc) at (-0.55,1) {$R^c$}; \node[lab] (R)  at (4.5,1) {$R$};
+  \draw[qarr] (I.west) to[bend right=40] node[above left, pos=0.4] {$Q$} (S.north);
+  \draw[qarr] (Sc.north) to[bend right=40] node[above right, pos=0.6] {$Q$} (J.east);
+  \draw[qarr] (Jc.east) to[bend right=40] node[below right, pos=0.4] {$Q$} (R.south);
+  \draw[qarr] (Rc.south) to[bend right=40] node[below left, pos=0.6] {$Q$} (Ic.west);
+  \draw[harr] (S.east) -- node[fill=white, inner sep=1pt, pos=0.5] {$H$} (Sc.west);
+  \draw[harr] (J.south) -- node[fill=white, inner sep=1pt, pos=0.5] {$H$} (Jc.north);
+  \draw[harr] (R.west) -- node[fill=white, inner sep=1pt, pos=0.5] {$H$} (Rc.east);
+  \draw[harr] (Ic.north) -- node[fill=white, inner sep=1pt, pos=0.5] {$H$} (I.south);
+  % right panel: a Latin square of order 4
+  \begin{scope}[shift={(7,0.4)}, x=0.8cm, y=0.8cm]
+    \fill[blue!6] (0,2) rectangle (2,4); \fill[orange!12] (2,2) rectangle (4,4);
+    \fill[green!8] (0,0) rectangle (2,2); \fill[red!7] (2,0) rectangle (4,2);
+    \draw[step=1, black!40] (0,0) grid (4,4);
+    \draw[thick] (0,0) rectangle (4,4); \draw[thick] (2,0) -- (2,4); \draw[thick] (0,2) -- (4,2);
+    \foreach \r/\row in {0/{1,2,3,4}, 1/{2,1,4,3}, 2/{3,4,1,2}, 3/{4,3,2,1}}
+      \foreach \v [count=\c from 0] in \row
+        \node at (\c + 0.5, 3.5 - \r) {$\v$};
+    \node[left, font=\scriptsize] at (0,3.5) {$\{1,2\}$}; \node[left, font=\scriptsize] at (0,2.5) {$\{1,2\}$};
+    \node[above, font=\scriptsize, rotate=90, anchor=west] at (0.5,4.05) {$\{1,2\}$}; \node[above, font=\scriptsize, rotate=90, anchor=west] at (1.5,4.05) {$\{1,2\}$};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,310 @@
+\section{Pure power traces}\label{sec:pure-traces}
+
+\begin{theorem}\label{thm:pure}
+For every prime $p \ge 5$ and every $m \ge 0$,
+\[
+  \operatorname{Tr}_E(N^m) \equiv \operatorname{Tr}_E(T^m) \equiv (-1)^m \Bigl(1 - \frac{3m}2\Bigr) \dim E \pmod{p^3}.
+\]
+\end{theorem}
+
+$T$ is conjugate to $N$, so it suffices to treat $N$. Put $R_m = \operatorname{Tr}_E(N^m)$ and $d = \dim E$. The proof has two parts: a recursion
+that expresses every $R_m$ through $R_1$ (Proposition~\ref{prop:pure-recursion}), and the value of the single trace $R_1$
+(Proposition~\ref{prop:single-trace}), which rests on a table sum (Lemma~\ref{lem:table-sum}).
+
+\subsection{Three counting lemmas}\label{subsec:orbit-sums}
+
+The counts modulo powers of $p$ in this section and in Section~\ref{sec:word-equality} rest on three lemmas.
+
+\begin{lemma}\label{lem:orbit-sums}
+Let a finite abelian group $G$ act on a finite set $X$, and let $f$ be a $G$-invariant function on $X$ with values in a commutative ring
+$R$. For $H \le G$ the set $X_H$ of points with stabiliser $H$ is a union of $G$-orbits, and the sum of $f$ over $X_H$ is $[G : H]$ times
+the sum of $f$ over one point of each of these orbits. In particular, if $|G|$ is a power of $p$, the sum of $f$ over $X$ is congruent
+modulo $pR$ to its sum over the fixed points of $G$.
+\end{lemma}
+
+\begin{proof}
+Since $G$ is abelian, all points of an orbit have the same stabiliser $H$; the orbit has $[G : H]$ points, and $f$ is constant on it. If
+$|G|$ is a power of $p$, every orbit of more than one point has length divisible by $p$.
+\end{proof}
+
+The pure traces and the source of Section~\ref{sec:word-equality} are values at $t = -2p$ of polynomials that count routings by their number of
+cycles and vanish at $t = -p$. The second lemma reduces such a value to the routings with three cycles.
+
+\begin{lemma}\label{lem:three-cycles}
+Let $P(t) = \sum_{k \ge 1} c_k t^k$ with $c_k \in \Z_{(p)}$ and $P(-p) = 0$, and let $h \ge 1$ with $p\, c_1 \equiv 0$ and $p^k c_k \equiv 0 \pmod{p^h}$
+for all $k \ge 4$. Then $P(-2p) \equiv -4 p^3 c_3 \pmod{p^h}$.
+\end{lemma}
+
+\begin{proof}
+$P(-2p) = P(-2p) - 4 P(-p) = 2p\, c_1 + \sum_{k \ge 3} (-1)^k (2^k - 4)\, p^k c_k$, and modulo $p^h$ only the term $k = 3$ remains.
+\end{proof}
+
+The third lemma counts the partitions of $\mathbb F_p$ into three blocks by their block sums; it is used in
+Propositions~\ref{prop:pure-recursion} and~\ref{prop:single-trace} and in Lemma~\ref{lem:inversion}.
+
+\begin{lemma}\label{lem:affine-counts}
+Let $k = (k_1, k_2, k_3)$ with $k_i \ge 1$ and $k_1 + k_2 + k_3 = p$, $B_k = k_1!\, k_2!\, k_3!$ and $n_k = p!/B_k$. For $s = (s_1, s_2) \in \mathbb F_p^2$
+let $\mathcal P_k(s)$ be the number of ordered partitions $(S_1, S_2, S_3)$ of $\mathbb F_p$ with $|S_i| = k_i$ and block sums $s_1$, $s_2$ (and
+$s_3 = -s_1 - s_2$). Then $\mathcal P_k$ takes a value $v_k$ on the line $\mathcal L_k = \mathbb F_p\, (k_1, k_2)$ and a value $u_k$ off it,
+$n_k = p\, v_k + p(p-1)\, u_k$, and $B_k\, (v_k - u_k) \equiv -1 \pmod p$.
+\end{lemma}
+
+\begin{proof}
+The affine maps $i \mapsto ai + b$, $a \ne 0$, permute these partitions and map the block sums $s$ to $as + b\, (k_1, k_2)$. This group of
+order $p(p-1)$ acts transitively on $\mathcal L_k$ and on its complement, since $s$ and $(k_1, k_2)$ are linearly independent for $s \notin \mathcal L_k$.
+Counting all partitions gives $n_k$, and $v_k - u_k \equiv n_k/p = (p-1)!/B_k \equiv -1/B_k$ by Wilson's theorem.
+\end{proof}
+
+\subsection{Cycle partitions}\label{subsec:cycle-partitions}
+
+For $m \ge 1$ let $\Gamma_{p,m}$ be the directed graph with vertices $(i, x)$, $i \in \Z/m$, $x \in \mathbb F_p$, and all arcs $(i, x) \to (i+1, y)$; every
+vertex has in- and out-degree $p$. A routing (a bijection from incoming to outgoing arcs at every vertex) splits the arcs into cycles;
+let $J_{p,m}(t) = \sum_k a_{m,k} t^k$ count the routings by their number of cycles. These counts carry the pure traces, and the
+rotations of the blocks act on them. The cycle expansion of the determinant \cite[(3.5)]{FoataZeilberger} gives
+$J_{p,m}(t) = [X_0^{\mathbf J} \cdots X_{m-1}^{\mathbf J}] \det(I - X_0 \cdots X_{m-1})^{-t}$, and since $\operatorname{Tr}_{\mathcal F} \rho(Y) = [t^{p^2}] \det(I + tY)^{2p}$, the
+extraction and Lemma~\ref{lem:fock} give
+\begin{equation}\label{eq:R-from-J}
+  R_m = \frac{\operatorname{Tr}_{\mathcal F} \Theta^m}{(p!)^m} = -\frac{J_{p,m}(-2p)}{(p!)^m},
+\end{equation}
+the sign coming from the odd degree $p^2$ in $X_0$.
+
+\begin{proposition}\label{prop:pure-recursion}
+For every prime $p \ge 5$ and $m \ge 0$, $R_m \equiv (-1)^m \bigl((1 - m)\, d - m R_1\bigr) \pmod{p^3}$.
+\end{proposition}
+
+The rotations of the blocks reduce the count modulo $p^{m+3}$ to the routings with three cycles, and among these only the routings
+fixed by a line of rotations without zero coordinates contribute. These are described by voltages on a quotient digraph, their number is
+computed from the affine counts of Lemma~\ref{lem:affine-counts}, and its dependence on $m$ turns out to be linear.
+
+\begin{proof}
+For $m = 0$ both sides equal $d$; assume $m \ge 1$.
+
+\emph{Stabilisers.} The group $G = \mathbb F_p^m$ rotates the $p$ vertices of every block independently and acts on the routings, preserving
+the number of cycles. Let $K \le G$ be the stabiliser of a routing $\Phi$. An element of $K$ that is zero on two adjacent blocks fixes every arc
+between them. Since it commutes with $\Phi$, it then fixes every cycle through such an arc pointwise, and every cycle passes all blocks, so
+the element is zero. Hence the projection of $K$ to two adjacent coordinates is injective and $\dim K \le 2$ ($\dim K \le 1$ for $m = 1$). If
+$\Phi$ has fewer than $p$ cycles, the $p$-group $K$ fixes every cycle as a set and acts faithfully on it by rotations, so $\dim K \le 1$.
+By Lemma~\ref{lem:orbit-sums} with $f = 1$, $v_p(a_{m,k}) \ge m - 1$ for $1 \le k < p$ and $v_p(a_{m,k}) \ge m - 2$ for all $k$.
+
+\emph{Reduction to three cycles.} The Laplacian $pI - P_m \otimes \mathbf J_p$ has the eigenvalue $p$ on the vectors with zero sum on every block and is
+$p(I - P_m)$ on the blockwise constant vectors. By the matrix-tree theorem \cite[Theorem~7]{BEST} every vertex is the root of $p^{mp-2}$ spanning
+arborescences, and by the BEST theorem \cite[Theorem~6]{BEST} $a_{m,1} = p^{mp-2} ((p-1)!)^{mp}$. Moreover, $J_{p,m}(-p) = 0$, because
+the top-degree term $\pm \det(Y)^p$ of $\det(I - Y)^p$ contributes $\prod_i [X_i^{\mathbf J}] \det(X_i)^p = 0$. By the valuation bounds and
+$p \ge 5$, $p^k a_{m,k} \equiv 0 \pmod{p^{m+3}}$ for $k \ge 4$, and $v_p(p\, a_{m,1}) = mp - 1 \ge m + 3$. Lemma~\ref{lem:three-cycles} with $h = m + 3$ gives
+$J_{p,m}(-2p) \equiv -4p^3 a_{m,3} \pmod{p^{m+3}}$, and by \eqref{eq:R-from-J} and Wilson's theorem
+\begin{equation}\label{eq:R-from-A}
+  R_m \equiv 4 p^2 (-1)^m \alpha_m \pmod{p^3}, \qquad \alpha_m = a_{m,3}/p^{m-1} \in \Z.
+\end{equation}
+Apply Lemma~\ref{lem:orbit-sums} to the routings with three cycles. Those with trivial stabiliser contribute a multiple of $p^m$ to $a_{m,3}$.
+Every other one has a line $\ell = \langle g \rangle \le G$ as its stabiliser, so these are exactly the routings with three cycles fixed by $\ell$,
+and their number is divisible by $p^{m-1}$. Hence $\alpha_m$ is, modulo $p$, the sum over the lines $\ell$ of these numbers divided by $p^{m-1}$.
+
+\emph{Fixed routings and voltages.} Let first all coordinates of $g$ be nonzero. Replace the label $x$ of the vertex $(i, x)$ by $x/g_i$; then the
+generator of $\ell$ rotates every block by $x \mapsto x + 1$. Label an arc $(i, x) \to (i + 1, y)$ by the difference $y - x \in \mathbb F_p$. The rotation
+preserves the labels, so a routing fixed by $\ell$ is determined by its local bijections at the vertices $(i, 0)$, each of which is a
+permutation of $\mathbb F_p$, from the labels of the incoming arcs to the labels of the outgoing arcs. Thus the fixed routings correspond to the
+$m$-tuples of permutations of $\mathbb F_p$, that is, to the routings of the \emph{quotient}, the digraph with one vertex per block and $p$ arcs, labelled
+by $\mathbb F_p$, from each block to the next. The \emph{voltage} of a cycle of the quotient routing is the sum of the labels of its arcs.
+Following a cycle of voltage $v$ once around, starting at $(i, x)$, leads back to $(i, x + v)$. Hence a quotient cycle lifts to a single cycle
+of the routing if $v \ne 0$, and to $p$ cycles if $v = 0$. Since $p > 3$, the fixed routings with three cycles are those whose quotient routing
+has three cycles, all of nonzero voltage.
+
+A cycle of the quotient passes every section the same number of times. For three cycles of sizes $k + l + h = p$, mark them and record in
+every section the three sets of labels they use. Given these sets, the quotient routings are obtained by choosing, at every block, a
+bijection between the incoming and the outgoing labels of each cycle, and each cycle is a single cycle for $(k-1)!$ of the $k!$ choices at
+the last block (and likewise for $l$, $h$). With $w_{klh} = (k-1)!(l-1)!(h-1)!$ and $n_{klh} = \binom p{k,l,h}$, the common number of fixed routings
+with three cycles for the lines without zero coordinates is therefore
+\[
+  \Omega_m = \frac16 \sum_{k+l+h=p} (k!\, l!\, h!)^{m-1} w_{klh}\, F_m(k, l, h),
+\]
+where $F_m(k, l, h)$ counts the $m$-tuples of marked partitions of $\mathbb F_p$ into parts of sizes $k, l, h$ whose three total voltages are
+nonzero; the factor $\frac16$ removes the marking.
+
+\emph{Lines with zero coordinates.} If $g$ has two adjacent zero coordinates, no routing is fixed, by the argument for the stabilisers.
+Let $g$ have $z \ge 1$ zero coordinates, all isolated. At a vertex $(i, x)$ with $g_i = 0$ an equivariant local bijection sends the arc from
+$(i - 1, y)$ to the arc to $(i + 1, (g_{i+1}/g_{i-1}) y + b_x)$, with a free translation $b_x \in \mathbb F_p$ for each of the $p$ vertices of the block.
+After contracting these blocks, the arcs through a contracted block carry the free voltages $b_x$. Each of three quotient cycles of
+sizes $k + l + h = p$ uses at least one of them in every contracted block, and the three conditions of nonzero voltage involve disjoint
+sets of the $zp$ free variables, so exactly $p^{zp-3}(p-1)^3$ choices are admissible. Counting the remaining choices as above, the number of
+fixed routings with three cycles is $\frac16 (p-1)^3 p^{zp-3} (p!)^{m-z} \sum_{k+l+h=p} \frac1{klh}$, of valuation at least $m + z(p - 1) - 3 > m - 1$. These lines
+do not contribute. There are $(p-1)^{m-1}$ lines without zero coordinates, hence
+$\alpha_m \equiv (p-1)^{m-1}\, \Omega_m/p^{m-1} \equiv (-1)^{m-1}\, \Omega_m/p^{m-1} \pmod p$.
+
+\emph{Counting the voltages.} Fix $k + l + h = p$, let $v = v_{klh}$ and $u = u_{klh}$ be the values of Lemma~\ref{lem:affine-counts}
+on and off the line $\mathcal L = \mathcal L_{klh}$, put $n = n_{klh}$ and $\Pi = p(v - u) = n - p^2 u$. The three total voltages of an
+$m$-tuple of marked partitions are the coordinates of the sum of their block sums. Hence the number of $m$-tuples with total
+$\sigma \in \mathbb F_p^2$ is the $m$-fold convolution $\mathcal P^{*m}(\sigma)$ of $\mathcal P = u + (v - u)\, \mathbf 1_{\mathcal L}$. As $\mathbf 1_{\mathcal L} * \mathbf 1_{\mathcal L} = p\, \mathbf 1_{\mathcal L}$ and
+every convolution with a constant function is constant, $\mathcal P^{*m} = (\Pi^m/p)\, \mathbf 1_{\mathcal L} + (n^m - \Pi^m)/p^2$, the constant being fixed
+by the total mass $n^m$. All three voltages are nonzero at $p - 1$ points of $\mathcal L$ and at $(p - 1)(p - 2)$ points of the plane, so
+\[
+  F_m(k, l, h) = \frac{p-1}{p^2} \bigl( (p - 2)\, n^m + 2\, \Pi^m \bigr).
+\]
+With $n = p\, c_{klh}$ for the unit $c_{klh} = (p-1)!/(k!\, l!\, h!)$ and $\Pi = n - p^2 u$, expanding binomially gives
+$F_m(k, l, h)/p^{m-1} \equiv -c_{klh}^m + 2m\, c_{klh}^{m-1} u_{klh} \pmod p$, and with Wilson's theorem
+\[
+  \alpha_m \equiv \frac S6 + \frac{m \varphi}3 = m \alpha_1 + (1 - m) \frac S6 \pmod p, \qquad S = \sum_{k+l+h=p} \frac1{klh}, \quad \varphi = \sum_{k+l+h=p} w_{klh}\, u_{klh}.
+\]
+Finally $d \equiv p^2 W_p \equiv \frac23 p^2 S \pmod{p^3}$ by Lemmas~\ref{lem:dimension} and~\ref{lem:harmonic}. Inserting $\alpha_m$ into \eqref{eq:R-from-A} and using $R_1 \equiv -4p^2 \alpha_1$ gives the claim.
+\end{proof}
+
+\subsection{Two auxiliary congruences}\label{subsec:auxiliary}
+
+The single trace needs a congruence for the coefficients of a group determinant modulo $p^3$, and both propositions use congruences
+for harmonic sums. Let $\Z[y] = \Z[y_d : d \in \mathbb F_p]$, $f = \sum_d y_d X^d \in \Z[y][C_p]$ and $a = \sum_d y_d$. Let
+$\operatorname{circ}(y) = \sum_d y_d P^d$ with the cyclic permutation matrix $P$; its determinant is the group determinant $\prod_k f(\zeta^k)$, with
+$\zeta$ a primitive complex $p$-th root of unity. Write $f^p = \sum_e h_e X^e$. For an exponent vector $\nu$ with $|\nu| = p$ put
+$v(\nu) = \sum_d d\, \nu_d \in \mathbb F_p$; then $h_e = \sum_{|\nu| = p,\ v(\nu) = e} \frac{p!}{\nu!} y^\nu$, and $\eta_e = h_e/p$ is integral for $e \ne 0$.
+
+\begin{lemma}\label{lem:group-determinant}
+Let $p \ge 5$. In $\Z[y]$,
+\[
+  \det \operatorname{circ}(y) \equiv h_0 \pmod{p^2}, \qquad a^p \det \operatorname{circ}(y) \equiv a^p h_0 - \frac12 \sum_{e \ne 0} h_e h_{-e} \pmod{p^3}.
+\]
+Here $\frac12 \sum_{e \ne 0} h_e h_{-e} \in \Z[y]$, since the terms for $e$ and $-e \ne e$ agree.
+\end{lemma}
+
+\begin{proof}
+Put $D = \det \operatorname{circ}(y)$. The map $g \mapsto \operatorname{circ}(g)$, $X \mapsto P$, is a ring homomorphism, so $D^p = \det \operatorname{circ}(f^p) = \det(h_0 I + p\, C)$ with
+$C = \operatorname{circ}(\eta)$, $\eta = \sum_{e \ne 0} \eta_e X^e$, a circulant matrix with zero diagonal. Modulo $p^4$, the identity contributes $h_0^p$,
+and the transpositions contribute $-p^2 h_0^{p-2} \sum_{i < j} C_{ij} C_{ji} = -\frac{p^3}2 h_0^{p-2} \sum_{e \ne 0} \eta_e \eta_{-e}$, since
+$\operatorname{Tr} C^2 = p \sum_e \eta_e \eta_{-e}$. The $3$-cycles contribute $p^3 h_0^{p-3}$ times a sum on which the translations of $\mathbb F_p$ act freely
+with invariant terms, as $C$ is circulant and $p > 3$; by Lemma~\ref{lem:orbit-sums} this sum vanishes modulo $p$. All other permutations
+move at least four points. Hence
+\[
+  D^p \equiv h_0^p - \frac{p^3}2\, h_0^{p-2} \sum_{e \ne 0} \eta_e \eta_{-e} \pmod{p^4}.
+\]
+Modulo $p$, $f^p \equiv a^p$, so $h_0 \equiv a^p$ and $D^p \equiv a^{p^2}$; as the Frobenius map of $\mathbb F_p[y]$ is injective,
+$D = h_0 + p\delta$ with $\delta \in \Z[y]$. Since $(h_0 + p\delta)^p \equiv h_0^p + p^2 h_0^{p-1}\delta - \frac{p^3}2 h_0^{p-2}\delta^2 \pmod{p^4}$,
+comparison gives
+\[
+  h_0^{p-1} \delta \equiv \frac p2\, h_0^{p-2} \Bigl(\delta^2 - \sum_{e \ne 0} \eta_e \eta_{-e}\Bigr) \pmod{p^2}.
+\]
+As $h_0 \equiv a^p$ is not a zero divisor modulo $p$, first $\delta \equiv 0 \pmod p$, which is the first congruence, and then $\delta = p\delta'$ with
+$h_0 \delta' \equiv -\frac12 \sum_{e \ne 0} \eta_e \eta_{-e} \pmod p$. Multiplying $D = h_0 + p^2 \delta'$ by $a^p \equiv h_0 \pmod p$ gives the
+second congruence, because $p^2 \eta_e \eta_{-e} = h_e h_{-e}$.
+\end{proof}
+
+\begin{lemma}\label{lem:harmonic}
+For $p \ge 5$, $S = \sum_{k + l + h = p} \frac1{klh}$ over positive $k, l, h$ satisfies $S \equiv -2 B_{p-3} \pmod p$, and hence $W_p \equiv \frac23 S \pmod p$.
+\end{lemma}
+
+\begin{proof}
+The first congruence is \cite[Corollary~4.2]{Zhao}; the second follows with \eqref{eq:glaisher}.
+\end{proof}
+
+\subsection{The single trace}\label{subsec:single-trace}
+
+\begin{proposition}\label{prop:single-trace}
+For every prime $p \ge 5$, $R_1 = \operatorname{Tr}_E N \equiv \frac12 \dim E \pmod{p^3}$.
+\end{proposition}
+
+The proof reduces the single trace to a sum over $2 \times 2$ tables, which is evaluated in Section~\ref{subsec:table-sum}.
+
+\begin{proof}
+By \eqref{eq:R-from-A} with $m = 1$, $R_1/p^2 \equiv -4 a_{1,3} \pmod p$, and by the description of the fixed routings in the proof of
+Proposition~\ref{prop:pure-recursion}, for $m = 1$, $a_{1,3}$ is congruent modulo $p$ to the number of permutations of $\mathbb F_p$ with three cycles
+none of which has sum zero. A permutation with three cycles is an unlabelled partition into three blocks together with
+$w_k = (k_1 - 1)!\, (k_2 - 1)!\, (k_3 - 1)!$ cyclic orders, and an ordered partition counts each unlabelled one $6$ times. By Lemma~\ref{lem:affine-counts},
+the ordered partitions with block sizes $k$ and three nonzero block sums number
+$(p - 1)\, v_k + (p - 1)(p - 3)\, u_k \equiv 2 v_k + 3/B_k \pmod p$: the $p - 1$ points $t\,(k_1, k_2)$, $t \ne 0$, of $\mathcal L_k$ and $(p - 1)(p - 3)$ further
+points of the plane have three nonzero coordinates. Here $v_k$ counts the partitions into three zero-sum blocks. With $w_k/B_k = 1/(k_1 k_2 k_3)$ this gives
+\begin{equation}\label{eq:R1-v}
+  R_1/p^2 \equiv -\frac43 \sum_k w_k v_k - 2S \pmod p.
+\end{equation}
+
+It remains to find $v_k$ modulo $p$. Fix block sizes $(k, l, m)$, write $\mathcal P$, $v$, $u$ for the quantities of Lemma~\ref{lem:affine-counts},
+$w = (k-1)!\, (l-1)!\, (m-1)!$, $g = -l/m$, and let $\Pi_{klm} = [x^k y^l z^m] \prod_{b \in \mathbb F_p} (x + y\zeta^b + z\zeta^{gb})$ be the coefficient of the
+group determinant of $x + yX + zX^g$. Expanding the product over the ordered partitions with block sizes $k, l, m$ gives
+$\Pi_{klm} = \sum_s \mathcal P(s)\, \zeta^{s_2 + g s_3}$. On the line the exponent is $t(l + gm) = 0$, and the sum of $\zeta^{s_2 + g s_3}$ over the whole plane
+vanishes; hence $\Pi_{klm} = p\,(v - u) = n_{klm} - p^2 u$ by Lemma~\ref{lem:affine-counts}. Take the coefficient of
+$x^{k+p} y^l z^m$ in the second congruence of Lemma~\ref{lem:group-determinant} for $x + yX + zX^g$. The term $x^p$ of $a^p$ gives $\Pi_{klm}$ on the
+left and $n_{klm}$ on the right (the exponent vector of $x^k y^l z^m$ has $v = l + gm = 0$), the terms $y^p$ and $z^p$ give nothing as $l, m < p$, and
+the other terms of $a^p$ have coefficients divisible by $p$, so by the first congruence they contribute equally to both sides modulo $p^3$.
+With $h_e h_{-e} = p^2 \eta_e \eta_{-e}$ this gives
+\[
+  u \equiv \frac12 [x^{k+p} y^l z^m] \sum_{e \ne 0} \eta_e \eta_{-e} \pmod p, \qquad v \equiv \frac{n_{klm}}p + u \equiv \frac{(p-1)!}{k!\, l!\, m!} + u \pmod p.
+\]
+With $s = l + m$, the two factors of the augmented monomial are
+$(p - r, a, c)$ and $(k + r, l - a, m - c)$ with $c = r - a$ and $1 \le r < s$, and $e \ne 0$ means $sa \not\equiv lr$. By Wilson's theorem
+\[
+  w \cdot \frac{(p-1)!}{(p-r)!\, a!\, c!} \cdot \frac{(p-1)!}{(k+r)!\, (l-a)!\, (m-c)!} \equiv -\frac{1}{l\, m\, r\, (s-r)} \cdot \frac{\binom la \binom mc}{\binom sr},
+\]
+and summing over $a$ by Vandermonde, except for the residue $a \equiv lr/s$,
+\[
+  w\, u \equiv \frac1{2lm} \sum_{r=1}^{s-1} \frac{h(s, l, r) - 1}{r(s - r)},
+\]
+where $h(s, l, r) = \binom la \binom m{r-a}/\binom sr$ for the least nonnegative residue $a$ of $lr/s$ if $0 \le a \le l$ and $0 \le r - a \le m$, and $h(s, l, r) = 0$
+otherwise. Summing, and using $\sum w\,(p-1)!/(k!\, l!\, m!) = (p-1)!\, S \equiv -S$,
+\[
+  \sum_k w_k v_k \equiv -S + \frac{V_p - U_p}{2} \pmod p
+\]
+with
+\[
+  U_p = \sum_{s=2}^{p-1} \sum_{l, r = 1}^{s-1} \frac1{l(s-l) r(s-r)}, \qquad V_p = \sum_{s=2}^{p-1} \sum_{l, r=1}^{s-1} \frac{h(s, l, r)}{l(s-l) r(s-r)}.
+\]
+Inserting this into \eqref{eq:R1-v} gives $R_1/p^2 \equiv -\frac23 (S + V_p - U_p)$. By Lemmas~\ref{lem:table-sum} and~\ref{lem:harmonic},
+$V_p - U_p \equiv 3 B_{p-3} \equiv -\frac32 S$, so $R_1/p^2 \equiv \frac13 S$; and $\frac12 \dim E \equiv \frac12 p^2 W_p \equiv \frac13 p^2 S \pmod{p^3}$ by Lemmas~\ref{lem:dimension}
+and~\ref{lem:harmonic}.
+\end{proof}
+
+\subsection{The table sum}\label{subsec:table-sum}
+
+For a table $A = \begin{psmallmatrix} a & b \\ c & d \end{psmallmatrix}$ of nonnegative integers with $a + b + c + d = s$, row sums $l = a + b$, $m = c + d$, column sums
+$r = a + c$, $t = b + d$, all positive, and $\Delta = ad - bc$, put
+\[
+  W(A) = \frac{(l-1)!\, (m-1)!\, (r-1)!\, (t-1)!}{s!\, a!\, b!\, c!\, d!} = \frac1{lmrt} \cdot \frac{\binom la \binom mc}{\binom sr}, \qquad \Phi_{p-1}(s) = \sum_A W(A)\, \Delta^{p-1} .
+\]
+For fixed $s, l, r$ the hypergeometric weights sum to $1$, and $\Delta = sa - lr$; so for $s < p$ the sum of all $W(A)$ is the summand of $U_p$
+and the sum over the tables with $\Delta \equiv 0 \pmod p$ is the summand of $V_p$. By Fermat, $1 - \Delta^{p-1}$ is the indicator of $\Delta \equiv 0$, hence
+\begin{equation}\label{eq:VU-Phi}
+  V_p - U_p \equiv -\sum_{s=1}^{p-1} \Phi_{p-1}(s) \pmod p .
+\end{equation}
+
+\begin{lemma}\label{lem:table-sum}
+For $p \ge 5$, $\sum_{s=1}^{p-1} \Phi_{p-1}(s) \equiv -3 B_{p-3} \pmod p$. Consequently $V_p - U_p \equiv 3 B_{p-3} \pmod p$.
+\end{lemma}
+
+\begin{proof}
+Let $I$ be the linear functional on polynomials in $v$ with $I(v^n) = 1/(n+1)$, the integral over $[0, 1]$. It is $p$-integral on polynomials
+of degree at most $p - 2$, and below it is applied only to such polynomials.
+
+\emph{Fixed row sums.} Fix $l$ and $m = s - l$; then $\Delta = am - lc$. Since $(r-1)!\, (t-1)!/s! = I(v^{r-1} (1-v)^{t-1})/s$,
+\[
+  \sum_{a, c} W(A)\, \Delta^{p-1} = \frac{I(D)}{slm}, \qquad D = \sum_{0 < a + c < s} \binom la \binom mc \Delta^{p-1} v^{a+c-1} (1-v)^{s-a-c-1},
+\]
+and as the tables with $a + c \in \{0, s\}$ have $\Delta = 0$, $v(1-v)\, D = (p-1)!\, [z^{p-1}]\, (1 - v + ve^{mz})^l (1 - v + ve^{-lz})^m$.
+
+\emph{Expansion.} Let $L(v, z) = \log(1 - v + ve^z) = \sum_{n \ge 1} \kappa_n(v) z^n/n!$. Then $\kappa_1 = v$ and $\kappa_{n+1} = v(1-v) \kappa_n'$, so $\kappa_n \in \Z[v]$
+vanishes at $v = 0, 1$ for $n \ge 2$, and $I(\kappa_n) = B_n$ for $n \ge 2$, since $\int_0^1 L(v, z)\, dv = z + z/(e^z - 1) - 1$. With $s = l + m$,
+\[
+  l L(v, mz) + m L(v, -lz) = slm\, G, \qquad G = \sum_{n \ge 2} \kappa_n q_n \frac{z^n}{n!}, \qquad q_n = \frac{m^{n-1} + (-1)^n l^{n-1}}s,
+\]
+where $q_n$ is an integral homogeneous polynomial in $l, m$ of degree $n - 2$. Expanding $\exp(slm\, G)$ by the number $j$ of factors $G$ gives
+\[
+  \frac{I(D)}{slm} = \sum_{j \ge 1} (slm)^{j-1} P_j, \qquad P_j = (p-1)!\, I\Bigl( [z^{p-1}]\, \frac{G^j}{j!\, v(1-v)} \Bigr),
+\]
+with $P_j$ homogeneous of degree $p - 1 - 2j$ in $l, m$. Only $1 \le j \le (p-1)/2$ occur, and as $\deg \kappa_n \le n$, the argument of $I$ has degree at most
+$p - 3$ in $v$, so $P_j$ is $p$-integral. Summing over the triangle $T$ of pairs $l, m \ge 1$ with $s = l + m \le p - 1$ gives
+$\sum_{s=1}^{p-1} \Phi_{p-1}(s)$.
+
+\emph{One factor.} As $\kappa_{p-1}/(v(1-v)) = \kappa_{p-2}'$, $P_1 = q_{p-1} (\kappa_{p-2}(1) - \kappa_{p-2}(0)) = 0$.
+
+\emph{Two factors.} For $a, b \ge 2$ with $a + b = p - 1$, repeated integration by parts, using $\kappa_{n+1} = v(1-v) \kappa_n'$ and the vanishing at the
+ends, gives $I(\kappa_a \kappa_b/(v(1-v))) = (-1)^a I(\kappa_{p-3}) = (-1)^a B_{p-3}$. Hence $P_2 = \frac12 B_{p-3} \sum_{a=2}^{p-3} (-1)^a \binom{p-1}a q_a q_{p-1-a}$.
+The formula for $q_n$ also gives $q_0 = 1/(lm)$ and $q_1 = 0$, and $(slm)^2 q_a q_b = (l m^a + m(-l)^a)(l m^b + m(-l)^b)$ for all $a, b \ge 0$.
+Hence the alternating binomial sum over all $0 \le a \le p - 1$ is $2 s^{p-3}/(lm)$; the terms $a = 1, p - 2$ vanish
+since $q_1 = 0$, and $a = 0, p - 1$ give $2 q_{p-1}/(lm)$. Therefore $slm\, P_2 = B_{p-3} (s^{p-2} - l^{p-2} - m^{p-2})$. By Fermat,
+$\sum_T s^{p-2} = \sum_s (s - 1) s^{p-2} \equiv -1$ and $\sum_T l^{p-2} = \sum_l (p - 1 - l)\, l^{p-2} \equiv 1$, so two factors contribute $-3 B_{p-3}$.
+
+\emph{At least three factors.} For $j \ge 3$ the contribution is $\sum_{s=1}^{p-1} s^{j-1} g(s)$ with $g(s) = \sum_{l=1}^{s-1} F(l, s - l)$, where $F = (lm)^{j-1} P_j$ is
+homogeneous of degree $p - 3$. The summation formula $\sum_{l=0}^{s-1} f(l) = \sum_{i \ge 0} \frac{B_i}{i!} \bigl(f^{(i-1)}(s) - f^{(i-1)}(0)\bigr)$, with $f^{(-1)}(x) = \int_0^x f$
+and $B_1 = -\frac12$, applied to $f(x) = F(x, s - x)$ shows that $g$ is a polynomial in $s$ with $p$-integral coefficients (only $i \le p - 2$ occur), whose $i$-th term is
+homogeneous of degree $p - 2 - i$. Since $s^{j-1} g$ has degree less than $2(p-1)$ and no constant term, $\sum_s s^{j-1} g(s) \equiv -[s^{p-j}]\, g$, which
+comes from $i = j - 2$. This term vanishes, because $f$ vanishes to order $j - 1$ at $x = 0$ and at $x = s$.
+
+Together, $\sum_{s=1}^{p-1} \Phi_{p-1}(s) \equiv -3 B_{p-3}$, and \eqref{eq:VU-Phi} gives the second statement.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pure}]
+Insert Proposition~\ref{prop:single-trace} into Proposition~\ref{prop:pure-recursion}: $(1 - m)d - m\frac d2 = (1 - \frac{3m}2) d$.
+\end{proof}
